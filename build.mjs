@@ -78,7 +78,7 @@ function layout({ id, title, desc, urlPath, body, ld = [], ogImage = '/og.jpg', 
   const navLinks = PILL.map(([h, t]) => `<a class="nl${h === sec ? ' on' : ''}" href="${R[h]}"${h === sec ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   const sheetLinks = NAV.map(([h, t]) => `<a href="${R[h]}">${t}</a>`).join('') + `<a href="/contact">Contact</a>`;
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -104,9 +104,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<script>try{var t=localStorage.getItem('ar-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="theme-color" content="#f2f2f2">
+<script>try{if(localStorage.getItem('ar-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
